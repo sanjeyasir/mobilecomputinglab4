@@ -12,6 +12,8 @@ from fastapi.responses import Response
 from pydantic import BaseModel, Field, field_validator
 from week6 import router as week6_router
 from week7 import router as week7_router
+from week8 import router as week8_router
+
 
 
 
@@ -19,6 +21,7 @@ app = FastAPI(title="MCS4302 Week 4 backend")
 
 app.include_router(week6_router)
 app.include_router(week7_router)
+app.include_router(week8_router)
 
 
 class ItemIn(BaseModel):
