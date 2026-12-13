@@ -8,6 +8,7 @@ import 'jobs_screen.dart';
 import 'lifecycle_log.dart';
 import 'models/item.dart';
 import 'notifications.dart';
+import 'w10/offload_lab_screen.dart';
 
 Future<void> main() async {
   LifecycleLog.add('process started: main()');
@@ -96,6 +97,14 @@ class _ItemsScreenState extends State<ItemsScreen>
       case 'jobs':
         Navigator.push(context,
             MaterialPageRoute(builder: (_) => JobsScreen(api: api)));
+      case 'w10':
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => const OffloadLabScreen(),
+          ),
+        );
+  break;
       default:
         _runTest(which);
     }
@@ -296,6 +305,10 @@ class _ItemsScreenState extends State<ItemsScreen>
                   value: 'idem-off', child: Text('Idempotency test: key OFF')),
               PopupMenuItem(
                   value: 'idem-on', child: Text('Idempotency test: key ON')),
+              PopupMenuItem(
+                value: 'w10',
+                child: Text('Week 10 - Local vs Offloaded Computation'),
+              ),
             ],
           ),
           IconButton(
